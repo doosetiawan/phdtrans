@@ -84,26 +84,30 @@
         .nav-logo-icon {
             width: 45px;
             height: 45px;
-            background: linear-gradient(135deg, var(--purple-500), var(--gold));
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 16px;
-            color: white;
-            letter-spacing: -1px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: white;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
         }
 
         .nav-logo-text {
+            font-family: 'Michroma' ;
             font-size: 22px;
-            font-weight: 800;
+            font-weight: 900;
+            font-style: bold;
             color: white;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
+            line-height: 1;
+            transform: scaleX(1.08) skewX(-8deg);
+            transform-origin: left center;
+            white-space: nowrap;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
         }
 
         .nav-logo-text span {
-            color: var(--gold);
+            color: #f1f1f1;
+            margin-left: 3px;
+        
         }
 
         .nav-links {
@@ -160,7 +164,9 @@
         /* Hero Section */
         .hero {
             min-height: 100vh;
-            background: linear-gradient(135deg, var(--purple-900) 0%, var(--purple-700) 40%, var(--purple-600) 100%);
+            background:
+                linear-gradient(135deg, rgba(45, 10, 78, 0.92) 0%, rgba(59, 18, 99, 0.78) 45%, rgba(91, 33, 182, 0.72) 100%),
+                url('banner.png') center center / cover no-repeat;
             position: relative;
             display: flex;
             align-items: center;
@@ -223,8 +229,8 @@
             margin: 0 auto;
             padding: 0 20px;
             display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 40px;
+            grid-template-columns: 0.95fr 1.35fr;
+            gap: 24px;
             align-items: center;
             position: relative;
             z-index: 2;
@@ -312,7 +318,7 @@
 
         .bus-illustration {
             width: 100%;
-            max-width: 750px;
+            max-width: 820px;
             filter: drop-shadow(0 25px 50px rgba(0,0,0,0.5));
             animation: busFloat 4s ease-in-out infinite;
         }
@@ -678,15 +684,18 @@
         /* Gallery Section */
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+            grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+            grid-template-rows: 230px 230px 230px;
+            gap: 16px;
+            max-width: 1000px;
+            margin: 0 auto;
         }
 
         .gallery-item {
             border-radius: 16px;
             overflow: hidden;
             position: relative;
-            aspect-ratio: 4/3;
+            aspect-ratio: auto;
             cursor: pointer;
             transition: all 0.4s;
         }
@@ -697,9 +706,28 @@
         }
 
         .gallery-item:nth-child(1) {
-            grid-column: span 2;
-            grid-row: span 2;
-            aspect-ratio: auto;
+            grid-column: 1;
+            grid-row: 1 / span 2;
+        }
+
+        .gallery-item:nth-child(2) {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .gallery-item:nth-child(3) {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        .gallery-item:nth-child(4) {
+            grid-column: 1;
+            grid-row: 3;
+        }
+
+        .gallery-item:nth-child(5) {
+            grid-column: 2;
+            grid-row: 3;
         }
 
         .gallery-item .bus-image {
@@ -995,14 +1023,23 @@
         }
 
         .footer-brand h3 {
-            font-size: 24px;
-            font-weight: 800;
+            font-family: 'Michroma' ;
+            font-size: 22px;
+            font-weight: 900;
+            font-style: bold;
             color: white;
-            margin-bottom: 15px;
+            letter-spacing: 0.8px;
+            line-height: 1;
+            transform: scaleX(1.08) skewX(-8deg);
+            transform-origin: left center;
+            white-space: nowrap;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
         }
 
         .footer-brand h3 span {
-            color: var(--gold);
+            color: #f1f1f1;
+            margin-left: 3px;
+        
         }
 
         .footer-brand p {
@@ -1138,13 +1175,19 @@
                 grid-template-columns: 1fr;
             }
 
+            .map-container,
+            .map-container iframe {
+                min-height: 360px;
+            }
+
             .gallery-grid {
                 grid-template-columns: 1fr 1fr;
+                grid-template-rows: 220px 220px 220px;
             }
 
             .gallery-item:nth-child(1) {
-                grid-column: span 2;
-                grid-row: span 1;
+                grid-column: 1;
+                grid-row: 1 / span 2;
             }
 
             .footer-grid {
@@ -1175,10 +1218,28 @@
 
             .gallery-grid {
                 grid-template-columns: 1fr;
+                grid-template-rows: none;
+                gap: 14px;
             }
 
-            .gallery-item:nth-child(1) {
-                grid-column: span 1;
+            .gallery-item,
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(2),
+            .gallery-item:nth-child(3),
+            .gallery-item:nth-child(4),
+            .gallery-item:nth-child(5) {
+                grid-column: 1;
+                grid-row: auto;
+                height: 230px;
+            }
+
+            .contact-grid {
+                gap: 24px;
+            }
+
+            .map-container,
+            .map-container iframe {
+                min-height: 320px;
             }
 
             .about-features {
@@ -1303,18 +1364,18 @@
 <body>
 
     <!-- Loader -->
-    <div class="loader" id="loader">
+    <!-- <div class="loader" id="loader">
         <div class="loader-content">
             <div class="loader-logo">PHD <span>TRANS</span></div>
             <div class="loader-bar"></div>
         </div>
-    </div>
+    </div> -->
 
     <!-- Navbar -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="#" class="nav-logo">
-                <div class="nav-logo-icon">PHD</div>
+                <img src="logo.jpg" alt="Logo PHD Trans" class="nav-logo-icon">
                 <div class="nav-logo-text">PHD <span>TRANS</span></div>
             </a>
             <ul class="nav-links">
@@ -1324,7 +1385,7 @@
                 <li><a href="#layanan">Layanan</a></li>
                 <li><a href="#galeri">Galeri</a></li>
                 <li><a href="#kontak">Kontak</a></li>
-                <li><a href="https://tr.ee/K3ZJw2V3dB" class="nav-cta" target="_blank">Booking Now</a></li>
+                <li><a href="https://wa.me/081353343110" class="nav-cta" target="_blank">Booking Now</a></li>
             </ul>
             <div class="hamburger" id="hamburger" onclick="toggleMenu()">
                 <span></span>
@@ -1387,7 +1448,7 @@
         <div class="section-container">
             <div class="about-grid">
                 <div class="about-image reveal">
-                    <img src="1.png" alt="Bus PHD Trans" class="bus-image">
+                    <img src="gam2.png" alt="Bus PHD Trans" class="bus-image">
                 </div>
                 <div class="about-content reveal">
                     <div class="section-badge">Tentang Kami</div>
@@ -1445,8 +1506,11 @@
                         <div class="fleet-specs">
                             <div class="fleet-spec"><i class="fas fa-users"></i> 50 Seats</div>
                             <div class="fleet-spec"><i class="fas fa-snowflake"></i> Full AC</div>
+                            <div class="fleet-spec"><i class="fas fa-couch"></i> Reclining</div>
+                            <div class="fleet-spec"><i class="fas fa-wifi"></i> WiFi</div>
                             <div class="fleet-spec"><i class="fas fa-tv"></i> Entertainment</div>
-                            <div class="fleet-spec"><i class="fas fa-usb"></i> Charging</div>
+                            <div class="fleet-spec"><i class="fas fa-plug"></i> USB Port</div>
+                            <div class="fleet-spec"><i class="fas fa-mug-hot"></i> Dispenser</div>
                         </div>
                     </div>
                 </div>
@@ -1461,14 +1525,17 @@
                         <p>Bus eksekutif dengan konfigurasi 2-2 seat yang lebih luas dan nyaman. Dilengkapi reclining seat premium, cocok untuk perjalanan VIP dan corporate.</p>
                         <div class="fleet-specs">
                             <div class="fleet-spec"><i class="fas fa-users"></i> 32 Seats</div>
+                           <div class="fleet-spec"><i class="fas fa-snowflake"></i> Full AC</div>
                             <div class="fleet-spec"><i class="fas fa-couch"></i> Reclining</div>
                             <div class="fleet-spec"><i class="fas fa-wifi"></i> WiFi</div>
+                            <div class="fleet-spec"><i class="fas fa-tv"></i> Entertainment</div>
                             <div class="fleet-spec"><i class="fas fa-plug"></i> USB Port</div>
+                            <div class="fleet-spec"><i class="fas fa-mug-hot"></i> Dispenser</div>
                         </div>
                     </div>
                 </div>
 
-                <div class="fleet-card reveal">
+                <!-- <div class="fleet-card reveal">
                     <div class="fleet-image">
                         <img src="1.png" alt="Bus PHD Trans" class="bus-image">
                         <div class="fleet-badge">Interior</div>
@@ -1484,7 +1551,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
         </div>
     </section>
 
@@ -1509,13 +1576,12 @@
                         </div>
                     </div>
                     <div class="seat-layout">
-                        <img src="1.png" alt="Bus PHD Trans" class="bus-image">
+                        <img src="50.JPG" alt="Bus PHD Trans" class="bus-image">
                     </div>
                     <div class="seat-features">
                         <div class="seat-feature"><i class="fas fa-check-circle"></i> Reclining Seat</div>
                         <div class="seat-feature"><i class="fas fa-check-circle"></i> USB Charging</div>
                         <div class="seat-feature"><i class="fas fa-check-circle"></i> Cup Holder</div>
-                        <div class="seat-feature"><i class="fas fa-check-circle"></i> Footrest</div>
                         <div class="seat-feature"><i class="fas fa-check-circle"></i> AC Individual</div>
                         <div class="seat-feature"><i class="fas fa-check-circle"></i> Reading Light</div>
                     </div>
@@ -1533,7 +1599,7 @@
                         </div>
                     </div>
                     <div class="seat-layout">
-                        <img src="1.png" alt="Bus PHD Trans" class="bus-image">
+                        <img src="32.JPG" alt="Bus PHD Trans" class="bus-image">
                     </div>
                     <div class="seat-features">
                         <div class="seat-feature"><i class="fas fa-check-circle"></i> Extra Legroom</div>
@@ -1541,7 +1607,6 @@
                         <div class="seat-feature"><i class="fas fa-check-circle"></i> WiFi Onboard</div>
                         <div class="seat-feature"><i class="fas fa-check-circle"></i> Blanket & Pillow</div>
                         <div class="seat-feature"><i class="fas fa-check-circle"></i> Entertainment</div>
-                        <div class="seat-feature"><i class="fas fa-check-circle"></i> Meal Service</div>
                     </div>
                 </div>
             </div>
@@ -1601,24 +1666,24 @@
             </div>
             <div class="gallery-grid reveal">
                 <div class="gallery-item">
-                    <img src="1.png" alt="Bus PHD Trans" class="bus-image">
-                    <div class="gallery-overlay"><span>🚌 Armada PHD Trans</span></div>
+                    <img src="dok1.png" alt="Bus PHD Trans" class="bus-image">
+                    <div class="gallery-overlay"><span> Armada PHD Trans</span></div>
                 </div>
                 <div class="gallery-item">
-                    <img src="1.png" alt="Bus PHD Trans" class="bus-image">
-                    <div class="gallery-overlay"><span>💺 Interior Bus</span></div>
+                    <img src="dok2.png" alt="Bus PHD Trans" class="bus-image">
+                    <div class="gallery-overlay"><span> Trip Dokumentasi</span></div>
                 </div>
                 <div class="gallery-item">
-                    <img src="1.png" alt="Bus PHD Trans" class="bus-image">
-                    <div class="gallery-overlay"><span>📸 Unit Bus</span></div>
+                    <img src="dok3.png" alt="Bus PHD Trans" class="bus-image">
+                    <div class="gallery-overlay"><span> Unit Bus</span></div>
                 </div>
                 <div class="gallery-item">
-                    <img src="1.png" alt="Bus PHD Trans" class="bus-image">
-                    <div class="gallery-overlay"><span>🌟 Executive Interior</span></div>
+                    <img src="dok4.png" alt="Bus PHD Trans" class="bus-image">
+                    <div class="gallery-overlay"><span> Executive Interior</span></div>
                 </div>
                 <div class="gallery-item">
-                    <img src="1.png" alt="Bus PHD Trans" class="bus-image">
-                    <div class="gallery-overlay"><span>🏔️ Trip Dokumentasi</span></div>
+                    <img src="dok5.png" alt="Bus PHD Trans" class="bus-image">
+                    <div class="gallery-overlay"><span> Trip Dokumentasi</span></div>
                 </div>
             </div>
         </div>
@@ -1638,7 +1703,7 @@
                         <i class="fas fa-map-marker-alt"></i> Lokasi PHD Trans
                     </div>
                     <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253844.60946820085!2d106.68942858927361!3d-6.2293868197398396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x5371bf0fdad786a2!2sJakarta!5e0!3m2!1sid!2sid!4v1702100000000!5m2!1sid!2sid"
+                        src="https://www.google.com/maps?q=-7.5774181,112.0618035&z=17&output=embed"
                         allowfullscreen=""
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade">
@@ -1654,7 +1719,7 @@
                             <p>@phd_trans</p>
                         </div>
                     </a>
-                    <a href="https://tr.ee/K3ZJw2V3dB" target="_blank" class="contact-card">
+                    <a href="https://wa.me/081353343110" target="_blank" class="contact-card">
                         <div class="contact-card-icon" style="background: linear-gradient(135deg, var(--purple-500), var(--purple-600)); color: white;">
                             <i class="fas fa-calendar-check"></i>
                         </div>
@@ -1663,7 +1728,7 @@
                             <p>Reservasi bus sekarang</p>
                         </div>
                     </a>
-                    <a href="https://tr.ee/lltHgbcqf_" target="_blank" class="contact-card">
+                    <a href="https://wa.me/081353343110" target="_blank" class="contact-card">
                         <div class="contact-card-icon" style="background: linear-gradient(135deg, #25D366, #128C7E); color: white;">
                             <i class="fab fa-whatsapp"></i>
                         </div>
@@ -1672,7 +1737,7 @@
                             <p>Chat langsung dengan kami</p>
                         </div>
                     </a>
-                    <a href="https://tr.ee/9oD2XOtlpA" target="_blank" class="contact-card">
+                    <a href="#" target="_blank" class="contact-card">
                         <div class="contact-card-icon" style="background: linear-gradient(135deg, #000, #333); color: white;">
                             <i class="fab fa-tiktok"></i>
                         </div>
@@ -1681,7 +1746,7 @@
                             <p>Lihat konten kami di TikTok</p>
                         </div>
                     </a>
-                    <a href="https://tr.ee/geKUrdpi73" target="_blank" class="contact-card">
+                    <a href="#" target="_blank" class="contact-card">
                         <div class="contact-card-icon" style="background: linear-gradient(135deg, #FF0000, #CC0000); color: white;">
                             <i class="fab fa-youtube"></i>
                         </div>
@@ -1708,25 +1773,25 @@
                     <span class="social-link-label">Instagram</span>
                 </div>
                 <div class="social-link-wrapper">
-                    <a href="https://tr.ee/K3ZJw2V3dB" target="_blank" class="social-link whatsapp">
+                    <a href="https://wa.me/081353343110" target="_blank" class="social-link whatsapp">
                         <i class="fab fa-whatsapp"></i>
                     </a>
                     <span class="social-link-label">Booking</span>
                 </div>
                 <div class="social-link-wrapper">
-                    <a href="https://tr.ee/lltHgbcqf_" target="_blank" class="social-link whatsapp" style="background: #25D366;">
+                    <a href="https://wa.me/081353343110" target="_blank" class="social-link whatsapp" style="background: #25D366;">
                         <i class="fas fa-comment-dots"></i>
                     </a>
                     <span class="social-link-label">WhatsApp</span>
                 </div>
                 <div class="social-link-wrapper">
-                    <a href="https://tr.ee/9oD2XOtlpA" target="_blank" class="social-link tiktok">
+                    <a href="#" target="_blank" class="social-link tiktok">
                         <i class="fab fa-tiktok"></i>
                     </a>
                     <span class="social-link-label">TikTok</span>
                 </div>
                 <div class="social-link-wrapper">
-                    <a href="https://tr.ee/geKUrdpi73" target="_blank" class="social-link youtube">
+                    <a href="#" target="_blank" class="social-link youtube">
                         <i class="fab fa-youtube"></i>
                     </a>
                     <span class="social-link-label">YouTube</span>
@@ -1767,9 +1832,9 @@
                 <ul>
                     <li><a href="https://www.instagram.com/phd_trans/" target="_blank">Instagram</a></li>
                     <li><a href="https://tr.ee/K3ZJw2V3dB" target="_blank">Booking</a></li>
-                    <li><a href="https://tr.ee/lltHgbcqf_" target="_blank">WhatsApp</a></li>
-                    <li><a href="https://tr.ee/9oD2XOtlpA" target="_blank">TikTok</a></li>
-                    <li><a href="https://tr.ee/geKUrdpi73" target="_blank">YouTube</a></li>
+                    <li><a href="https://wa.me/081353343110" target="_blank">WhatsApp</a></li>
+                    <li><a href="#" target="_blank">TikTok</a></li>
+                    <li><a href="#" target="_blank">YouTube</a></li>
                 </ul>
             </div>
         </div>
@@ -1779,7 +1844,7 @@
     </footer>
 
     <!-- WhatsApp Float -->
-    <a href="https://tr.ee/lltHgbcqf_" target="_blank" class="wa-float">
+    <a href="https://wa.me/081353343110" target="_blank" class="wa-float">
         <i class="fab fa-whatsapp"></i>
     </a>
 
